@@ -1,0 +1,19 @@
+
+{
+  "name": "titis-little-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Little Universe: a personal study, curiosity and music companion, with a cloud AI backend.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
