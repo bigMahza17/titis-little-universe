@@ -610,3 +610,44 @@ body::before {
   flex-shrink: 0;
   opacity: .65;
 }
+/* ---------- AI Markdown Formatting ---------- */
+
+.msg.a p {
+  margin: 0 0 10px;
+}
+
+.msg.a p:last-child {
+  margin-bottom: 0;
+}
+
+.msg.a strong {
+  font-weight: 750;
+}
+
+.msg.a em {
+  font-style: italic;
+}
+
+.msg.a h3,
+.msg.a h4,
+.msg.a h5 {
+  margin: 12px 0 7px;
+  line-height: 1.4;
+}
+
+.msg.a ul,
+.msg.a ol {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+.msg.a li {
+  margin: 5px 0;
+}
+
+.msg.a code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(128, 128, 128, 0.16);
+  font-family: monospace;
+}

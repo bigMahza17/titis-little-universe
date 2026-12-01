@@ -194,6 +194,95 @@ const SUG = [
   "Give me a coding challenge.",
   "Tell me something fascinating."
 ];
+ 
+/* ---------- Safe AI Markdown Renderer ---------- */
+
+function renderAIText(text) {
+  const inline = (value) => {
+    let safe = esc(value);
+
+    // Inline code
+    safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    // Bold
+    safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/__(.+?)__/g, "<strong>$1</strong>");
+
+    // Italics
+    safe = safe.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+    safe = safe.replace(/_([^_\n]+)_/g, "<em>$1</em>");
+
+    return safe;
+  };
+
+  const lines = String(text).split(/\r?\n/);
+  const output = [];
+  let list = null;
+
+  function closeList() {
+    if (list) {
+      output.push(list === "ul" ? "</ul>" : "</ol>");
+      list = null;
+    }
+  }
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      closeList();
+      continue;
+    }
+
+    // Bullet lists
+    const bullet = trimmed.match(/^[-*]\s+(.+)/);
+
+    if (bullet) {
+      if (list !== "ul") {
+        closeList();
+        output.push("<ul>");
+        list = "ul";
+      }
+
+      output.push(`<li>${inline(bullet[1])}</li>`);
+      continue;
+    }
+
+    // Numbered lists
+    const numbered = trimmed.match(/^\d+[.)]\s+(.+)/);
+
+    if (numbered) {
+      if (list !== "ol") {
+        closeList();
+        output.push("<ol>");
+        list = "ol";
+      }
+
+      output.push(`<li>${inline(numbered[1])}</li>`);
+      continue;
+    }
+
+    closeList();
+
+    // Headings
+    const heading = trimmed.match(/^(#{1,3})\s+(.+)/);
+
+    if (heading) {
+      const level = heading[1].length;
+      output.push(
+        `<h${level + 2}>${inline(heading[2])}</h${level + 2}>`
+      );
+      continue;
+    }
+
+    // Normal paragraphs
+    output.push(`<p>${inline(trimmed)}</p>`);
+  }
+
+  closeList();
+
+  return output.join("");
+}
 
 
 /* ---------- Titi AI ---------- */
@@ -249,8 +338,10 @@ function titiai() {
 
             <div style="min-width:0;flex:1">
               <div class="msg ${m.r}">
-                ${esc(m.c || "\u2026")}
-              </div>
+  ${m.r === "a"
+    ? renderAIText(m.c || "\u2026")
+    : esc(m.c || "\u2026")}
+</div>
               ${sourcesHTML}
             </div>
           </div>
