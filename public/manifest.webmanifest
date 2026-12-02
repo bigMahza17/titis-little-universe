@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Titi's Little Universe",
+  "short_name": "Little Universe",
+  "description": "A little space made for Titi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#172F50",
+  "theme_color": "#172F50",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
