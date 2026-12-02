@@ -1,11 +1,13 @@
 /* Little Universe — Service Worker */
 
-const CACHE_NAME = "little-universe-v1";
+const CACHE_NAME = "little-universe-v2";
 
 const APP_FILES = [
   "/",
   "/manifest.webmanifest",
   "/assets/favicon.svg",
+  "/assets/icon-192.png",
+  "/assets/icon-512.png",
   "/css/styles.css",
   "/js/core.js",
   "/js/content.js",
