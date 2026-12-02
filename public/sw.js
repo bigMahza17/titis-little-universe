@@ -18,7 +18,8 @@ const APP_FILES = [
   "/js/sound.js",
   "/js/snack.js",
   "/js/note.js",
-  "/js/app.js"
+  "/js/app.js",
+  "/js/pwa.js"
 ];
 
 self.addEventListener("install", event => {
